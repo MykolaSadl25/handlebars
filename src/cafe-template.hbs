@@ -1,0 +1,13 @@
+{{#each cafe}}
+  <li>
+    <h2>Name: {{name}}</h2>
+    <p>Type of seeds: {{type}}</p>
+    <p>Origin: {{origin_country}}</p>
+    <ul>
+    {{#each flavor_notes}}
+        <li>{{this}}</li>
+    {{/each}}
+    </ul>
+    <p>Price per 100g: {{price_per_100g}}</p>
+  </li>
+{{/each}}
