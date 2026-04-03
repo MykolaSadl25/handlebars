@@ -123,31 +123,56 @@ module.exports = [{
   "type": "Arabica",
   "origin_country": "Ethiopia",
   "flavor_notes": ["citrus", "chocolate", "floral aroma"],
-  "price_per_100g": 5.5
+  "price_per_100g": 5.5,
+  "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGJM2kYPA1FbhPFyP_dyLGnMd2LtAwbxlnSw&s",
+  "details": {
+    "roast_level": "medium",
+    "in_stock": true
+  }
 }, {
   "name": "Cappuccino Blend",
   "type": "Arabica/Robusta",
   "origin_country": "Brazil",
   "flavor_notes": ["nut", "caramel", "milky taste"],
-  "price_per_100g": 4.8
+  "price_per_100g": 4.8,
+  "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUiVuTP47Bb1z0h4XDC2y3a9aNkfW5jyP9FQ&s",
+  "details": {
+    "roast_level": "dark",
+    "in_stock": true
+  }
 }, {
   "name": "Colombian Select",
   "type": "Arabica",
   "origin_country": "Colombia",
   "flavor_notes": ["berries", "sugarcane", "floral"],
-  "price_per_100g": 6.2
+  "price_per_100g": 6.2,
+  "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvisun1DPXNhGwYdjFEBvUwjIX-XlMhlgbTg&s",
+  "details": {
+    "roast_level": "light",
+    "in_stock": false
+  }
 }, {
   "name": "Indonesian Sumatra",
   "type": "Arabica",
   "origin_country": "Indonesia",
   "flavor_notes": ["spices", "woody aroma", "chocolate"],
-  "price_per_100g": 5.0
+  "price_per_100g": 5.0,
+  "img": "https://thumbs.dreamstime.com/b/cofee-20825194.jpg",
+  "details": {
+    "roast_level": "medium",
+    "in_stock": true
+  }
 }, {
   "name": "Vietnamese Robusta",
   "type": "Robusta",
   "origin_country": "Vietnam",
   "flavor_notes": ["nuts", "dark chocolate", "earthy"],
-  "price_per_100g": 3.7
+  "price_per_100g": 3.7,
+  "img": "",
+  "details": {
+    "roast_level": "dark",
+    "in_stock": false
+  }
 }];
 },{}],"../node_modules/handlebars/dist/handlebars.runtime.js":[function(require,module,exports) {
 var define;
@@ -2471,17 +2496,33 @@ const templateFunction = _handlebars.default.template({
         }
         return undefined;
       };
-    return "  <li>\r\n    <h2>Name: " + alias4((helper = (helper = lookupProperty(helpers, "name") || (depth0 != null ? lookupProperty(depth0, "name") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+    return "  <li>\r\n" + ((stack1 = lookupProperty(helpers, "if").call(alias1, depth0 != null ? lookupProperty(depth0, "img") : depth0, {
+      "name": "if",
+      "hash": {},
+      "fn": container.program(1, data, 0),
+      "inverse": container.program(2, data, 0),
+      "data": data,
+      "loc": {
+        "start": {
+          "line": 3,
+          "column": 4
+        },
+        "end": {
+          "line": 7,
+          "column": 7
+        }
+      }
+    })) != null ? stack1 : "") + "\r\n    <h2>Name: " + alias4((helper = (helper = lookupProperty(helpers, "name") || (depth0 != null ? lookupProperty(depth0, "name") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
       "name": "name",
       "hash": {},
       "data": data,
       "loc": {
         "start": {
-          "line": 3,
+          "line": 9,
           "column": 14
         },
         "end": {
-          "line": 3,
+          "line": 9,
           "column": 22
         }
       }
@@ -2491,11 +2532,11 @@ const templateFunction = _handlebars.default.template({
       "data": data,
       "loc": {
         "start": {
-          "line": 4,
+          "line": 10,
           "column": 22
         },
         "end": {
-          "line": 4,
+          "line": 10,
           "column": 30
         }
       }
@@ -2505,27 +2546,27 @@ const templateFunction = _handlebars.default.template({
       "data": data,
       "loc": {
         "start": {
-          "line": 5,
+          "line": 11,
           "column": 15
         },
         "end": {
-          "line": 5,
+          "line": 11,
           "column": 33
         }
       }
     }) : helper)) + "</p>\r\n    <ul>\r\n" + ((stack1 = lookupProperty(helpers, "each").call(alias1, depth0 != null ? lookupProperty(depth0, "flavor_notes") : depth0, {
       "name": "each",
       "hash": {},
-      "fn": container.program(1, data, 0),
+      "fn": container.program(3, data, 0),
       "inverse": container.noop,
       "data": data,
       "loc": {
         "start": {
-          "line": 7,
+          "line": 13,
           "column": 4
         },
         "end": {
-          "line": 9,
+          "line": 15,
           "column": 13
         }
       }
@@ -2535,18 +2576,85 @@ const templateFunction = _handlebars.default.template({
       "data": data,
       "loc": {
         "start": {
-          "line": 11,
+          "line": 17,
           "column": 23
         },
         "end": {
-          "line": 11,
+          "line": 17,
           "column": 41
         }
       }
-    }) : helper)) + "</p>\r\n  </li>\r\n";
+    }) : helper)) + "</p>\r\n    <p>Roast level:" + alias4(container.lambda((stack1 = depth0 != null ? lookupProperty(depth0, "details") : depth0) != null ? lookupProperty(stack1, "roast_level") : stack1, depth0)) + "</p>\r\n" + ((stack1 = lookupProperty(helpers, "if").call(alias1, (stack1 = depth0 != null ? lookupProperty(depth0, "details") : depth0) != null ? lookupProperty(stack1, "in_stock") : stack1, {
+      "name": "if",
+      "hash": {},
+      "fn": container.program(4, data, 0),
+      "inverse": container.noop,
+      "data": data,
+      "loc": {
+        "start": {
+          "line": 19,
+          "column": 4
+        },
+        "end": {
+          "line": 21,
+          "column": 11
+        }
+      }
+    })) != null ? stack1 : "");
   },
   "1": function (container, depth0, helpers, partials, data) {
+    var helper,
+      alias1 = depth0 != null ? depth0 : container.nullContext || {},
+      alias2 = container.hooks.helperMissing,
+      alias3 = "function",
+      alias4 = container.escapeExpression,
+      lookupProperty = container.lookupProperty || function (parent, propertyName) {
+        if (Object.prototype.hasOwnProperty.call(parent, propertyName)) {
+          return parent[propertyName];
+        }
+        return undefined;
+      };
+    return "<img src=\"" + alias4((helper = (helper = lookupProperty(helpers, "img") || (depth0 != null ? lookupProperty(depth0, "img") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+      "name": "img",
+      "hash": {},
+      "data": data,
+      "loc": {
+        "start": {
+          "line": 4,
+          "column": 10
+        },
+        "end": {
+          "line": 4,
+          "column": 17
+        }
+      }
+    }) : helper)) + "\" alt=\"" + alias4((helper = (helper = lookupProperty(helpers, "name") || (depth0 != null ? lookupProperty(depth0, "name") : depth0)) != null ? helper : alias2, typeof helper === alias3 ? helper.call(alias1, {
+      "name": "name",
+      "hash": {},
+      "data": data,
+      "loc": {
+        "start": {
+          "line": 4,
+          "column": 24
+        },
+        "end": {
+          "line": 4,
+          "column": 32
+        }
+      }
+    }) : helper)) + "\">\r\n";
+  },
+  "2": function (container, depth0, helpers, partials, data) {
+    return "<img src=\"https://tse3.mm.bing.net/th/id/OIP.etbTey4SJkpyu9XPJZSxTAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3\" alt=\"Error\">\r\n";
+  },
+  "3": function (container, depth0, helpers, partials, data) {
     return "        <li>" + container.escapeExpression(container.lambda(depth0, depth0)) + "</li>\r\n";
+  },
+  "4": function (container, depth0, helpers, partials, data) {
+    return "      <p>In stock:100</p>\r\n";
+  },
+  "5": function (container, depth0, helpers, partials, data) {
+    return "      <p>In stock:0</p>\r\n  </li>\r\n";
   },
   "compiler": [8, ">= 4.3.0"],
   "main": function (container, depth0, helpers, partials, data) {
@@ -2561,7 +2669,7 @@ const templateFunction = _handlebars.default.template({
       "name": "each",
       "hash": {},
       "fn": container.program(0, data, 0),
-      "inverse": container.noop,
+      "inverse": container.program(5, data, 0),
       "data": data,
       "loc": {
         "start": {
@@ -2569,7 +2677,7 @@ const templateFunction = _handlebars.default.template({
           "column": 0
         },
         "end": {
-          "line": 13,
+          "line": 25,
           "column": 9
         }
       }
@@ -2615,7 +2723,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "61591" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "54378" + '/');
   ws.onmessage = function (event) {
     checkedAssets = {};
     assetsToAccept = [];
