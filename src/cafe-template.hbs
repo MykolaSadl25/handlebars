@@ -1,5 +1,11 @@
 {{#each cafe}}
   <li>
+    {{#if img}}
+<img src="{{img}}" alt="{{name}}">
+{{else}}
+<img src="https://tse3.mm.bing.net/th/id/OIP.etbTey4SJkpyu9XPJZSxTAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Error">
+{{/if}}
+
     <h2>Name: {{name}}</h2>
     <p>Type of seeds: {{type}}</p>
     <p>Origin: {{origin_country}}</p>
@@ -9,5 +15,11 @@
     {{/each}}
     </ul>
     <p>Price per 100g: {{price_per_100g}}</p>
+    <p>Roast level:{{details.roast_level}}</p>
+    {{#if details.in_stock}}
+      <p>In stock:100</p>
+    {{/if}}
+    {{else}}
+      <p>In stock:0</p>
   </li>
 {{/each}}
